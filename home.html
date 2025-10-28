@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signal 4.0 - IEEE SPS Kerala Chapter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .circuit-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 50px, #00ff88 50px, #00ff88 51px),
+                repeating-linear-gradient(90deg, transparent, transparent 50px, #00ff88 50px, #00ff88 51px);
+            animation: circuitMove 20s linear infinite;
+        }
+
+        @keyframes circuitMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 1;
+            padding: 40px 20px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .chapter-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #00ff88;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            animation: fadeInDown 1s ease-out;
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+        }
+
+        .logo-container {
+            margin-bottom: 60px;
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .logo {
+            max-width: 700px;
+            width: 90%;
+            height: auto;
+            filter: drop-shadow(0 10px 30px rgba(0, 255, 136, 0.3));
+            animation: float 3s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 10px 30px rgba(0, 255, 136, 0.3));
+            }
+            to {
+                filter: drop-shadow(0 10px 50px rgba(0, 255, 136, 0.6));
+            }
+        }
+
+        .coming-soon {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: fadeInUp 1.2s ease-out 0.3s both;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: #b3b3b3;
+            margin-bottom: 50px;
+            animation: fadeInUp 1.2s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .register-btn {
+            display: inline-block;
+            padding: 18px 60px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #000;
+            background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            animation: fadeInUp 1.2s ease-out 0.7s both, pulse 2s ease-in-out 2s infinite;
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.6);
+            background: linear-gradient(135deg, #00ffaa 0%, #00e5ff 100%);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: #00ff88;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: particleFloat 15s infinite ease-in-out;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% {
+                transform: translate(0, 0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translate(100px, -1000px);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .chapter-title {
+                font-size: 1.3rem;
+                letter-spacing: 2px;
+            }
+
+            .coming-soon {
+                font-size: 2.2rem;
+                letter-spacing: 2px;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .register-btn {
+                padding: 15px 40px;
+                font-size: 1.1rem;
+            }
+
+            .logo {
+                max-width: 500px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chapter-title {
+                font-size: 1rem;
+                letter-spacing: 1px;
+            }
+
+            .coming-soon {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .register-btn {
+                padding: 12px 35px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="circuit-bg"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <h2 class="chapter-title">IEEE SPS Kerala Chapter</h2>
+        
+        <div class="logo-container">
+            <img src="signal logo.jpg" alt="Signal 4.0 Logo" class="logo" id="logo">
+        </div>
+        
+        <h1 class="coming-soon">Signal 4.0 is Coming Soon</h1>
+        <p class="subtitle">Experience the Future of Signal Processing</p>
+        
+        <a href="register.html" class="register-btn">Register Now</a>
+    </div>
+
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 4 + 2 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Load the actual logo image
+        document.getElementById('logo').src = 'signal logo.jpg';
+    </script>
+</body>
+</html>
